@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de mapas — Cinzas de Eryndor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=Forum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◈</span><span><b>Cinzas de Eryndor</b><small>Documentação do jogo</small></span></a>
+  <nav aria-label="Seções"><a href="../historia.html">História</a><a href="../personagens.html">Personagens</a><a href="../gameplay.html">Gameplay</a><a href="../geografia.html">Geografia e mapas</a><a href="../arte.html">Arte e áudio</a><a href="../producao.html" aria-current="page">Produção</a></nav>
+  <div class="search"><label class="sr" for="q">Buscar</label><input id="q" type="search" placeholder="Buscar na documentação…" autocomplete="off"><div id="results" hidden></div></div>
+</header>
+<div class="layout"><nav class="side" aria-label="Produção"><a class="side-title" href="../producao.html">Produção</a><h4>Para começar</h4><ul><li><a href="../doc/producao-comecando.html">Começando</a></li><li><a href="../doc/producao-como-contribuir.html">Como contribuir</a></li><li><a href="../doc/producao-discussoes.html">Discussões do GitHub</a></li></ul><h4>Ferramentas</h4><ul><li><a href="../doc/producao-ferramentas.html">Ferramentas</a></li><li><a href="../doc/producao-editor-de-mapas.html" aria-current="page">Editor de mapas</a></li></ul></nav><main id="conteudo" class="doc"><div class="doc-head"><p class="crumb"><a href="../index.html">Início</a> › <a href="../producao.html">Produção</a> › Editor de mapas</p><h1>Editor de mapas</h1><p class="src">Documento completo: <code>Docs/04-dev-tools/map-editor.md</code></p></div><article class="prose"><p>O editor de mapas fica dentro do jogo. Abra com <code>E</code> ou <code>Tab</code>, ou pelo botão <strong>Editor de Mapa [E]</strong>; <strong>Testar</strong> volta ao jogo. O formato dos mapas que ele produz é descrito em <a href="geografia-mapas-do-jogo.html">Como são os mapas do jogo</a>.</p>
+<h2 id="arquivo-e-mapas">Arquivo e mapas</h2>
+<ul><li>A barra de menu troca de mapa (<code>‹</code> / <code>›</code>), cria cenários novos (Arquivo ▸ Novo cenário), redimensiona a grade sem apagar o que existe (de 5×5 a 28×24) e restaura os padrões.</li><li><strong>Salvar .lua</strong> grava em <code>game/data/&lt;id&gt;.lua</code> no macOS. No navegador (HTML5), baixa o <code>.lua</code> e guarda uma cópia no save.</li></ul>
+<h2 id="ferramentas">Ferramentas</h2>
+<div class="table-wrap"><table><thead><tr><th>Tecla</th><th>Ferramenta</th></tr></thead><tbody><tr><td><code>V</code></td><td>Selecionar</td></tr><tr><td><code>X</code></td><td>Borracha</td></tr><tr><td><code>R</code> / <code>F</code></td><td>Subir / descer o terreno</td></tr><tr><td><code>0</code>–<code>3</code></td><td>Planos de elevação</td></tr><tr><td><code>H</code></td><td>Mostrar ou ocultar o catálogo</td></tr><tr><td><code>Cmd/Ctrl+Z</code> e <code>+Shift+Z</code></td><td>Desfazer e refazer</td></tr><tr><td><code>Delete</code></td><td>Remove o item destacado sob o mouse</td></tr></tbody></table></div>
+<p>Passar o mouse sobre um item colocado o destaca; <code>Delete</code> remove só esse item. A câmera se move com <code>WASD</code>, setas ou botão do meio.</p>
+<h2 id="catálogo">Catálogo</h2>
+<p>Uma busca e abas: <strong>Todos</strong>, <strong>Caminho</strong> (caminhos, pisos, escadas), <strong>Cenário</strong> (o que bloqueia e dá cobertura), <strong>Decorações</strong>, <strong>Itens</strong> (baús, pedra de runa), <strong>Conexões</strong> (Entrada, Saída, Gatilho) e <strong>Personagens</strong> (Aliado = onde o Lucien começa; Inimigo). Só aparecem as peças do <strong>estilo</strong> do mapa: Natureza, Deserto ou um grupo criado no block maker.</p>
+<h2 id="propriedades">Propriedades</h2>
+<p>Ao selecionar uma saída, um baú, uma pedra de runa ou um gatilho, o painel Propriedades deixa configurar:</p>
+<ul><li><strong>Saída:</strong> mapa de destino (com busca e miniaturas) e se está aberta ou selada.</li><li><strong>Pedra de runa e gatilho:</strong> qual selo e qual ação (abrir ou fechar).</li><li><strong>Baú:</strong> o conteúdo, com uma chance por item, e se abrir o baú abre ou fecha um selo.</li></ul>
+<p>Colocar a primeira saída de um mapa cria também uma entrada ao lado.</p>
+<h2 id="borda-do-tabuleiro">Borda do tabuleiro</h2>
+<p>Uma linha branca tracejada marca o limite do tabuleiro jogável. Clicar dentro dela edita o tabuleiro; clicar fora edita o cenário externo.</p>
+<h2 id="música-e-som">Música e som</h2>
+<p>O editor é silencioso. O botão <strong>Música</strong> toca a música do mapa durante a edição, e <strong>Testar</strong> devolve a música e os efeitos. Cada mapa pode escolher a faixa de batalha e a de modo livre no próprio <code>.lua</code> (<code>music = { battle = "...", free = "..." }</code>); ainda não há controle para isso no editor.</p>
+<p>Veja também <a href="producao-ferramentas.html">Ferramentas</a>.</p></article><div class="pn"><a href="producao-ferramentas.html"><small>← Anterior</small><span>Ferramentas</span></a></div></main><aside class="toc" aria-label="Nesta página"><h4>Nesta página</h4><ul><li class="l2"><a href="#arquivo-e-mapas">Arquivo e mapas</a></li><li class="l2"><a href="#ferramentas">Ferramentas</a></li><li class="l2"><a href="#catálogo">Catálogo</a></li><li class="l2"><a href="#propriedades">Propriedades</a></li><li class="l2"><a href="#borda-do-tabuleiro">Borda do tabuleiro</a></li><li class="l2"><a href="#música-e-som">Música e som</a></li></ul></aside></div>
+<footer class="foot"><span>Os Nove Reinos: Cinzas de Eryndor · documentação gerada em 20/12/2026</span></footer>
+<script src="../search-index.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

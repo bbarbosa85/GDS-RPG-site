@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como são os mapas do jogo — Cinzas de Eryndor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=Forum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◈</span><span><b>Cinzas de Eryndor</b><small>Documentação do jogo</small></span></a>
+  <nav aria-label="Seções"><a href="../historia.html">História</a><a href="../personagens.html">Personagens</a><a href="../gameplay.html">Gameplay</a><a href="../geografia.html" aria-current="page">Geografia e mapas</a><a href="../arte.html">Arte e áudio</a><a href="../producao.html">Produção</a></nav>
+  <div class="search"><label class="sr" for="q">Buscar</label><input id="q" type="search" placeholder="Buscar na documentação…" autocomplete="off"><div id="results" hidden></div></div>
+</header>
+<div class="layout"><nav class="side" aria-label="Geografia e mapas"><a class="side-title" href="../geografia.html">Geografia e mapas</a><h4>O mundo</h4><ul><li><a href="../doc/geografia-mapa-do-mundo.html">O mapa de Eryndor</a></li></ul><h4>Mapas do jogo</h4><ul><li><a href="../doc/geografia-mapas-do-jogo.html" aria-current="page">Como são os mapas do jogo</a></li></ul></nav><main id="conteudo" class="doc"><div class="doc-head"><p class="crumb"><a href="../index.html">Início</a> › <a href="../geografia.html">Geografia e mapas</a> › Como são os mapas do jogo</p><h1>Como são os mapas do jogo</h1><p class="src">Documento completo: <code>Docs/03-design/maps-and-navigation/spec.md</code></p></div><article class="prose"><p>Cada fase é um <strong>diorama isométrico</strong> em 2D, pintado à mão, com uma <strong>grade quadrada</strong> por baixo. A grade organiza o combate mas fica invisível: só aparecem os indicadores táticos.</p>
+<h2 id="o-essencial">O essencial</h2>
+<div class="table-wrap"><table><thead><tr><th>Elemento</th><th>Como funciona</th></tr></thead><tbody><tr><td>Grade</td><td>Células quadradas de 1 m. Movimento em 8 direções (diagonal custa √2, sem cortar quina). Alcance e área contam pela distância de Chebyshev.</td></tr><tr><td>Níveis</td><td>Platôs em múltiplos de 1 m. Cada nível de desnível reduz o alcance do ataque em 1.</td></tr><tr><td>Escadas</td><td>São <strong>ligações</strong> entre o pé e o topo, não células onde se para. Cruzar custa 1 pela escada + 1 pela célula de chegada.</td></tr><tr><td>Cobertura</td><td>Paredes e árvores dão 100%; caixas e barris, 50%; mato, 0%. A proteção cai de 25% em 25% conforme o objeto leva dano. Alguns objetos são indestrutíveis.</td></tr><tr><td>Área segura</td><td>Quando não resta inimigo vivo, o mapa vira exploração livre: sem limite de caminhada, turno renovado a cada passo.</td></tr><tr><td>Baús</td><td>Abrem ao clique, ficam abertos pelo resto da fase e guardam itens (cada item com sua chance).</td></tr><tr><td>Pedras de runa</td><td>Ao serem despertadas, abrem <strong>selos</strong> (portais selados).</td></tr><tr><td>Portais</td><td>Levam o herói a um ponto de <strong>entrada</strong> de outra fase. Um portal pode estar selado até que uma pedra de runa o abra.</td></tr></tbody></table></div>
+<h2 id="fases-de-exemplo">Fases de exemplo</h2>
+<p><strong>Clareira Antiga</strong> (<code>arena01</code>) e <strong>Vale das Ruínas</strong> (<code>arena02</code>) são ligadas por portais que começam selados: a pedra de runa de uma abre o portal para a outra.</p>
+<h2 id="como-as-fases-se-conectam">Como as fases se conectam</h2>
+<ul><li>Toda fase tem <strong>pelo menos um ponto de chegada</strong> (entrada).</li><li>Uma <strong>saída</strong> leva a um ponto de entrada de outra fase; uma <strong>passagem</strong> é uma entrada e uma saída na mesma célula (duas passagens apontando uma para a outra formam um caminho de ida e volta).</li><li>O jogo novo começa no ponto definido no arquivo de campanha.</li><li>O estado (vida dos heróis, inimigos derrotados, cobertura destruída, selos abertos, baús abertos) é guardado entre as fases.</li></ul>
+<blockquote><p>As ferramentas para criar essas fases (editor de mapas, scene graph e block maker) são ferramentas de desenvolvimento, não fazem parte do jogo do jogador. Veja <a href="producao-ferramentas.html">Produção</a>.</p></blockquote></article><div class="pn"><a href="geografia-mapa-do-mundo.html"><small>← Anterior</small><span>O mapa de Eryndor</span></a></div></main><aside class="toc" aria-label="Nesta página"><h4>Nesta página</h4><ul><li class="l2"><a href="#o-essencial">O essencial</a></li><li class="l2"><a href="#fases-de-exemplo">Fases de exemplo</a></li><li class="l2"><a href="#como-as-fases-se-conectam">Como as fases se conectam</a></li></ul></aside></div>
+<footer class="foot"><span>Os Nove Reinos: Cinzas de Eryndor · documentação gerada em 20/12/2026</span></footer>
+<script src="../search-index.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

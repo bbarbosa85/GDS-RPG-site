@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Música e efeitos sonoros — Cinzas de Eryndor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=Forum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◈</span><span><b>Cinzas de Eryndor</b><small>Documentação do jogo</small></span></a>
+  <nav aria-label="Seções"><a href="../historia.html">História</a><a href="../personagens.html">Personagens</a><a href="../gameplay.html">Gameplay</a><a href="../geografia.html">Geografia e mapas</a><a href="../arte.html" aria-current="page">Arte e áudio</a><a href="../producao.html">Produção</a></nav>
+  <div class="search"><label class="sr" for="q">Buscar</label><input id="q" type="search" placeholder="Buscar na documentação…" autocomplete="off"><div id="results" hidden></div></div>
+</header>
+<div class="layout"><nav class="side" aria-label="Arte e áudio"><a class="side-title" href="../arte.html">Arte e áudio</a><h4>Estilo</h4><ul><li><a href="../doc/arte-direcao-visual.html">Direção visual</a></li><li><a href="../doc/arte-cenario.html">Cenário</a></li></ul><h4>Interface</h4><ul><li><a href="../doc/arte-hud-e-telas.html">HUD e telas</a></li></ul><h4>Áudio</h4><ul><li><a href="../doc/arte-musica-e-efeitos.html" aria-current="page">Música e efeitos sonoros</a></li></ul></nav><main id="conteudo" class="doc"><div class="doc-head"><p class="crumb"><a href="../index.html">Início</a> › <a href="../arte.html">Arte e áudio</a> › Música e efeitos sonoros</p><h1>Música e efeitos sonoros</h1><p class="src">Documento completo: <code>Docs/00-assets/sons/REFERENCIAS_PIXABAY.md</code></p></div><article class="prose"><p>Os arquivos de áudio ficam em <code>Docs/00-assets/musicas/</code> e <code>Docs/00-assets/sons/</code> (a pasta de música é grande, perto de 200 MB, e por isso não vai para este site). Os prompts de geração da música estão em inglês nos arquivos <code>main_theme_and_realm_prompts.md</code> e <code>exploration_music_prompts.md</code>.</p>
+<h2 id="como-a-música-toca-no-jogo">Como a música toca no jogo</h2>
+<ul><li>Cada mapa toca <strong>uma faixa por modo</strong>: <strong>batalha</strong> (há inimigos vivos) e <strong>livre</strong> (área limpa). Um mapa pode escolher as próprias faixas.</li><li>Padrão atual: mapas de natureza usam a faixa de batalha <em>Hush at the Threshold</em>. O modo livre ainda não tem música.</li><li>Quando a área é limpa, o loop some aos poucos enquanto o <strong>final</strong> da faixa toca, para a música se fechar.</li><li>No editor de mapas o som fica desligado, a não ser que se peça a música do mapa.</li></ul>
+<h2 id="trilhas-existentes">Trilhas existentes</h2>
+<div class="table-wrap"><table><thead><tr><th>Faixa</th><th>Papel</th></tr></thead><tbody><tr><td><em>Ashes of Eryndor</em> (três versões) e <em>Intro — Ashes of Eryndor</em></td><td>Tema principal e introdução</td></tr><tr><td><em>Hush at the Threshold</em> (Battle-Brass)</td><td>Batalha em mapas de natureza</td></tr><tr><td><em>Boss — The Mountain Keeps Time</em></td><td>Chefe</td></tr><tr><td><em>Area Floresta — Flautas Sob a Serra Verde</em></td><td>Exploração: floresta</td></tr><tr><td><em>Horizonte de Eryndor</em> (exploração)</td><td>Exploração</td></tr><tr><td><em>Aethor</em> (v1) e <em>Valkor</em></td><td>Temas de reino (um por origem ancestral)</td></tr><tr><td><em>Seiva em Passo Rápido</em>, <em>Slow theme song</em>, <em>Atlas Audio — epic battle</em>, <em>A vida da formiga</em></td><td>Faixas de teste ou sem papel definido</td></tr></tbody></table></div>
+<p>Os temas principais e os nove temas de reino estão planejados em <code>main_theme_and_realm_prompts.md</code>; só alguns existem até agora.</p>
+<h2 id="efeitos-sonoros">Efeitos sonoros</h2>
+<p>São <strong>27 efeitos</strong> (de bancos livres; as fontes e licenças estão em <code>REFERENCIAS_PIXABAY.md</code>): passos em grama, estrada e piso; passos de robô; golpes e impactos de soco, espada e armadura; metal, madeira e pedra; bolas de fogo, feitiços e brilhos mágicos; queda e impacto de personagem.</p>
+<blockquote><p>A produção de música e efeitos usa scripts em <code>tools/</code> (por exemplo <code>tools/lyria_music.py</code> e <code>build_music.py</code>). Veja <a href="producao-ferramentas.html">Produção</a>.</p></blockquote></article><div class="pn"><a href="arte-hud-e-telas.html"><small>← Anterior</small><span>HUD e telas</span></a></div></main><aside class="toc" aria-label="Nesta página"><h4>Nesta página</h4><ul><li class="l2"><a href="#como-a-música-toca-no-jogo">Como a música toca no jogo</a></li><li class="l2"><a href="#trilhas-existentes">Trilhas existentes</a></li><li class="l2"><a href="#efeitos-sonoros">Efeitos sonoros</a></li></ul></aside></div>
+<footer class="foot"><span>Os Nove Reinos: Cinzas de Eryndor · documentação gerada em 20/12/2026</span></footer>
+<script src="../search-index.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

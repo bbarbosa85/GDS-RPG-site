@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itens, baús e inventário — Cinzas de Eryndor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=Forum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◈</span><span><b>Cinzas de Eryndor</b><small>Documentação do jogo</small></span></a>
+  <nav aria-label="Seções"><a href="../historia.html">História</a><a href="../personagens.html">Personagens</a><a href="../gameplay.html" aria-current="page">Gameplay</a><a href="../geografia.html">Geografia e mapas</a><a href="../arte.html">Arte e áudio</a><a href="../producao.html">Produção</a></nav>
+  <div class="search"><label class="sr" for="q">Buscar</label><input id="q" type="search" placeholder="Buscar na documentação…" autocomplete="off"><div id="results" hidden></div></div>
+</header>
+<div class="layout"><nav class="side" aria-label="Gameplay"><a class="side-title" href="../gameplay.html">Gameplay</a><h4>O jogo</h4><ul><li><a href="../doc/gameplay-como-se-joga.html">Como se joga</a></li><li><a href="../doc/gameplay-combate.html">Combate</a></li></ul><h4>Itens e mundo interativo</h4><ul><li><a href="../doc/gameplay-itens-e-baus.html" aria-current="page">Itens, baús e inventário</a></li></ul><h4>Grupo e evolução</h4><ul><li><a href="../doc/gameplay-grupo-e-progressao.html">Grupo e progressão</a></li></ul></nav><main id="conteudo" class="doc"><div class="doc-head"><p class="crumb"><a href="../index.html">Início</a> › <a href="../gameplay.html">Gameplay</a> › Itens, baús e inventário</p><h1>Itens, baús e inventário</h1><p class="src">Documento completo: <code>Docs/03-design/combat/spec.md</code></p></div><article class="prose"><h2 id="itens-do-protótipo">Itens do protótipo</h2>
+<p>Os itens ficam num <strong>inventário de 4 espaços</strong> (empilhável, começa vazio, zera ao reiniciar). Clicar num espaço do HUD usa o item. Em combate, usar um item custa <strong>1 ação</strong>; em área segura é grátis. Um item sem alvo não é consumido.</p>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Efeito</th></tr></thead><tbody><tr><td><strong>Poção de Vida</strong></td><td>Restaura 2 HP (não é usada com a vida cheia).</td></tr><tr><td><strong>Pergaminho de Runas</strong></td><td>Vai recuperar habilidades em recarga; ainda sem efeito (fica na bolsa).</td></tr><tr><td><strong>Cristal da Fênix</strong></td><td>Vai reviver um aliado caído; ainda sem efeito (fica na bolsa).</td></tr></tbody></table></div>
+<p>Haverá também itens secundários que dão habilidades e ganhos de atributo, e as nove <strong>Relíquias</strong> (uma por qualidade). O catálogo completo ainda está em aberto.</p>
+<h2 id="baús">Baús</h2>
+<ul><li>Um baú fechado abre no clique, quando o herói está <strong>ao lado</strong> dele. Em combate custa 1 ação; com a área limpa é grátis e o herói anda até ele.</li><li>Animação: o baú se amassa e salta, com clarão, poeira, névoa dourada e faíscas; o saque flutua antes de entrar na bolsa.</li><li><strong>Um baú aberto fica aberto</strong> pelo resto da fase, inclusive depois de viagens por portais.</li><li>O que ele guarda: um item, ou uma lista de itens com <strong>chance</strong> para cada um (cada item é sorteado separadamente, então pode dar vários ou nada).</li><li>Um baú não abre se a bolsa estiver cheia. Um baú destruído por ataques não solta nada.</li><li>Um baú pode também abrir ou fechar um <strong>selo</strong> (portal selado) ao ser aberto.</li></ul>
+<h2 id="pedras-de-runa">Pedras de runa</h2>
+<p>Uma pedra de runa adormecida desperta quando um herói a ativa ao lado dela, com uma animação de luz, e abre ou fecha um <strong>selo</strong>. Todos os portais ligados àquele selo abrem ou fecham; a câmera visita o portal e um aviso diz qual abriu.</p></article><div class="pn"><a href="gameplay-combate.html"><small>← Anterior</small><span>Combate</span></a><a class="next" href="gameplay-grupo-e-progressao.html"><small>Próximo →</small><span>Grupo e progressão</span></a></div></main><aside class="toc" aria-label="Nesta página"><h4>Nesta página</h4><ul><li class="l2"><a href="#itens-do-protótipo">Itens do protótipo</a></li><li class="l2"><a href="#baús">Baús</a></li><li class="l2"><a href="#pedras-de-runa">Pedras de runa</a></li></ul></aside></div>
+<footer class="foot"><span>Os Nove Reinos: Cinzas de Eryndor · documentação gerada em 20/12/2026</span></footer>
+<script src="../search-index.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

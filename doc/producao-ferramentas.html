@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferramentas — Cinzas de Eryndor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=Forum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◈</span><span><b>Cinzas de Eryndor</b><small>Documentação do jogo</small></span></a>
+  <nav aria-label="Seções"><a href="../historia.html">História</a><a href="../personagens.html">Personagens</a><a href="../gameplay.html">Gameplay</a><a href="../geografia.html">Geografia e mapas</a><a href="../arte.html">Arte e áudio</a><a href="../producao.html" aria-current="page">Produção</a></nav>
+  <div class="search"><label class="sr" for="q">Buscar</label><input id="q" type="search" placeholder="Buscar na documentação…" autocomplete="off"><div id="results" hidden></div></div>
+</header>
+<div class="layout"><nav class="side" aria-label="Produção"><a class="side-title" href="../producao.html">Produção</a><h4>Para começar</h4><ul><li><a href="../doc/producao-comecando.html">Começando</a></li><li><a href="../doc/producao-como-contribuir.html">Como contribuir</a></li><li><a href="../doc/producao-discussoes.html">Discussões do GitHub</a></li></ul><h4>Ferramentas</h4><ul><li><a href="../doc/producao-ferramentas.html" aria-current="page">Ferramentas</a></li><li><a href="../doc/producao-editor-de-mapas.html">Editor de mapas</a></li></ul></nav><main id="conteudo" class="doc"><div class="doc-head"><p class="crumb"><a href="../index.html">Início</a> › <a href="../producao.html">Produção</a> › Ferramentas</p><h1>Ferramentas</h1><p class="src">Documento completo: <code>Docs/04-dev-tools/README.md</code>, <code>Docs/04-dev-tools/map-editor.md</code>, <code>Docs/04-dev-tools/scene-graph.md</code>, <code>Docs/04-dev-tools/blockmaker-layout.md</code></p></div><article class="prose"><p>Estas ferramentas <strong>servem para fazer o jogo</strong> e não fazem parte do que o jogador recebe. Elas ficam em PT-BR, e a prioridade é a velocidade, não o polimento. O que vai para o jogo são os <strong>dados</strong> que elas produzem (mapas, campanha, arte).</p>
+<h2 id="dentro-do-jogo">Dentro do jogo</h2>
+<h3 id="editor-de-mapas">Editor de mapas</h3>
+<p>Abra com <code>E</code> ou <code>Tab</code> no jogo (<code>Testar</code> volta). Permite esculpir a elevação, desenhar caminhos, colocar escadas, props, inimigos, baús, pedras de runa, entradas e saídas, e exportar o mapa como <code>game/data/&lt;id&gt;.lua</code>. Atalhos: <code>V</code> seleciona, <code>X</code> apaga, <code>R</code>/<code>F</code> sobem e descem o terreno, <code>Cmd/Ctrl+Z</code> desfaz, <code>Delete</code> remove o item sob o mouse, <code>H</code> esconde o catálogo.</p>
+<ul><li>Guia completo: <a href="producao-editor-de-mapas.html">Editor de mapas</a>.</li><li>Depois de editar <code>arena01.lua</code> ou <code>arena02.lua</code>, <strong>aumente o <code>DATA_REVISION</code></strong> em <code>game/world_state.lua</code>, senão cópias salvas numa máquina escondem a mudança.</li></ul>
+<h3 id="scene-graph">Scene graph</h3>
+<p>É a tela inicial do editor: mostra todas as cenas da campanha, as entradas, as saídas e as passagens entre elas, e onde a campanha começa (<code>game/data/campaign.lua</code>).</p>
+<h2 id="fora-do-jogo">Fora do jogo</h2>
+<h3 id="block-maker-imagens-peças">Block maker (imagens → peças)</h3>
+<p>Transforma imagens em peças do catálogo (objetos, cubos e pisos) e mostra a prévia sobre o chão do ambiente.</p>
+<pre><code>cd "defold/GDS RPG  HTML"
+./blockmaker.sh          # abre http://127.0.0.1:8765</code></pre>
+<p>Fluxo: importar um PNG (a varinha recorta cada sprite), arrastar o recorte para a grade, ajustar âncora, tamanho, sombra e regras (bloqueia, cobertura, destrutível) e <strong>Salvar no jogo</strong>. O Defold recompila o atlas na próxima execução. Peças trocadas ou apagadas vão para <code>Backups/blockmaker-trash/</code>.</p>
+<h3 id="scripts-de-assets-defoldgds-rpg-htmltools">Scripts de assets (<code>defold/GDS RPG  HTML/tools/</code>)</h3>
+<div class="table-wrap"><table><thead><tr><th>Script</th><th>O que gera</th><th>Precisa de</th></tr></thead><tbody><tr><td><code>build_sprites.py</code></td><td>Sprites e atlas isométricos (<code>game/art/iso.atlas</code>, <code>sprites_meta.lua</code>)</td><td>Pillow, numpy, scipy</td></tr><tr><td><code>build_hud.py</code></td><td>Texturas do HUD a partir do kit em <code>Docs/00-assets/hud</code></td><td>Pillow, numpy, scipy</td></tr><tr><td><code>build_sfx.py</code></td><td>Banco de efeitos sonoros <code>.ogg</code> + <code>.sound</code> a partir de <code>Docs/00-assets/sons</code></td><td>numpy, soundfile</td></tr><tr><td><code>build_music.py</code>, <code>build_music_ending.py</code></td><td>Música de exploração (sintetizada) e os finais das faixas</td><td>numpy, scipy, soundfile (<code>uv run --with numpy --with scipy --with soundfile python3 tools/build_music.py</code>)</td></tr><tr><td><code>chest_fx.py</code>, <code>rune_stone_states.py</code></td><td>Animações de baús e estados das pedras de runa</td><td>Pillow, numpy (a segunda também scipy)</td></tr><tr><td><code>editor_icons.py</code>, <code>editor_ui.py</code></td><td>Ícones (a partir de SVG) e widgets do editor</td><td>Pillow (<code>editor_icons.py</code> também <code>resvg_py</code>)</td></tr><tr><td><code>lucien_3d.py</code>, <code>scrap_warden_3d.py</code></td><td>Sprites dos personagens renderizados de modelos 3D</td><td><strong>Blender</strong>, Pillow, numpy</td></tr></tbody></table></div>
+<p>Rodar: <code>python3 tools/build_sprites.py</code> (dentro de <code>defold/GDS RPG  HTML/</code>). Depois, gere o build no Defold e confira no jogo.</p>
+<h3 id="geração-por-ia-custa-dinheiro">Geração por IA (custa dinheiro)</h3>
+<ul><li><strong><code>tools/mcp-openrouter-image/</code></strong>: servidor MCP que gera imagens pela OpenRouter e recorta fundos planos para PNG transparente. Instalação: <code>uv venv .venv &amp;&amp; uv pip install --python .venv/bin/python -r requirements.txt</code>. Precisa da variável <code>OPENROUTER_API_KEY</code>.</li><li><strong><code>tools/lyria_music.py</code></strong>: gera música com o Lyria 4 a partir dos prompts em <code>Docs/00-assets/musicas/main_theme_and_realm_prompts.md</code>. Use <code>--dry-run</code> para ver o pedido sem gastar e <code>--credits</code> para ver o saldo.</li></ul>
+<blockquote><p><strong>Antes de gerar qualquer imagem, confirme com o Bruno qual modelo usar.</strong> Nunca assuma um modelo padrão. Os prompts de geração ficam <strong>em inglês</strong>.</p></blockquote>
+<h2 id="regras-para-qualquer-ferramenta">Regras para qualquer ferramenta</h2>
+<ol><li><strong>Nada disso vai para o build do jogador.</strong> O editor de mapas ainda mora dentro do jogo por praticidade, mas uma versão de lançamento não pode oferecê-lo.</li><li><strong>Dados primeiro:</strong> decisões que mudam o que um mapa ou a campanha <em>significa</em> vão para o formato de dados e para o documento de design, para o jogo funcionar sem a ferramenta.</li><li><strong>Mostre o que foi gerado:</strong> toda vez que um asset, sprite, textura ou edição de mapa for gerado ou salvo, mostre o resultado com capturas de tela, nunca só uma descrição.</li></ol></article><div class="pn"><a href="producao-discussoes.html"><small>← Anterior</small><span>Discussões do GitHub</span></a><a class="next" href="producao-editor-de-mapas.html"><small>Próximo →</small><span>Editor de mapas</span></a></div></main><aside class="toc" aria-label="Nesta página"><h4>Nesta página</h4><ul><li class="l2"><a href="#dentro-do-jogo">Dentro do jogo</a></li><li class="l3"><a href="#editor-de-mapas">Editor de mapas</a></li><li class="l3"><a href="#scene-graph">Scene graph</a></li><li class="l2"><a href="#fora-do-jogo">Fora do jogo</a></li><li class="l3"><a href="#block-maker-imagens-peças">Block maker (imagens → peças)</a></li><li class="l3"><a href="#scripts-de-assets-defoldgds-rpg-htmltools">Scripts de assets (defold/GDS RPG  HTML/tools/)</a></li><li class="l3"><a href="#geração-por-ia-custa-dinheiro">Geração por IA (custa dinheiro)</a></li><li class="l2"><a href="#regras-para-qualquer-ferramenta">Regras para qualquer ferramenta</a></li></ul></aside></div>
+<footer class="foot"><span>Os Nove Reinos: Cinzas de Eryndor · documentação gerada em 20/12/2026</span></footer>
+<script src="../search-index.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

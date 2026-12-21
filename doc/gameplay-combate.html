@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combate — Cinzas de Eryndor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=Forum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◈</span><span><b>Cinzas de Eryndor</b><small>Documentação do jogo</small></span></a>
+  <nav aria-label="Seções"><a href="../historia.html">História</a><a href="../personagens.html">Personagens</a><a href="../gameplay.html" aria-current="page">Gameplay</a><a href="../geografia.html">Geografia e mapas</a><a href="../arte.html">Arte e áudio</a><a href="../producao.html">Produção</a></nav>
+  <div class="search"><label class="sr" for="q">Buscar</label><input id="q" type="search" placeholder="Buscar na documentação…" autocomplete="off"><div id="results" hidden></div></div>
+</header>
+<div class="layout"><nav class="side" aria-label="Gameplay"><a class="side-title" href="../gameplay.html">Gameplay</a><h4>O jogo</h4><ul><li><a href="../doc/gameplay-como-se-joga.html">Como se joga</a></li><li><a href="../doc/gameplay-combate.html" aria-current="page">Combate</a></li></ul><h4>Itens e mundo interativo</h4><ul><li><a href="../doc/gameplay-itens-e-baus.html">Itens, baús e inventário</a></li></ul><h4>Grupo e evolução</h4><ul><li><a href="../doc/gameplay-grupo-e-progressao.html">Grupo e progressão</a></li></ul></nav><main id="conteudo" class="doc"><div class="doc-head"><p class="crumb"><a href="../index.html">Início</a> › <a href="../gameplay.html">Gameplay</a> › Combate</p><h1>Combate</h1><p class="src">Documento completo: <code>Docs/03-design/combat/spec.md</code></p></div><article class="prose"><p>O combate acontece numa <strong>grade lógica quadrada</strong>, invisível por padrão, sobre um diorama isométrico. Primeiro agem todos os heróis, depois todos os inimigos.</p>
+<h2 id="o-turno">O turno</h2>
+<div class="table-wrap"><table><thead><tr><th>Regra</th><th>Como funciona</th></tr></thead><tbody><tr><td><strong>Ações</strong></td><td>Cada herói tem até <strong>2 ações</strong> por turno: mover, atacar, usar habilidade, usar item.</td></tr><tr><td><strong>Ataque</strong></td><td>No máximo <strong>1 ataque por turno</strong>; atacar <strong>bloqueia o movimento</strong> no resto do turno, mas itens e habilidades continuam disponíveis.</td></tr><tr><td><strong>Kit</strong></td><td>Cada herói tem <strong>1 ataque primário</strong>, <strong>1 ataque secundário</strong> (com barra de timing) e <strong>1 habilidade</strong>.</td></tr><tr><td><strong>Vigia</strong></td><td>Habilidades de vigia (como o Overwatch) travam mover e atacar, e disparam sozinhas durante o turno inimigo.</td></tr><tr><td><strong>Recarga</strong></td><td>Habilidades têm recarga contada em turnos dos aliados, por personagem.</td></tr><tr><td><strong>Entrada</strong></td><td>Só os inimigos que viram os heróis entram na luta; os heróis atacam primeiro.</td></tr></tbody></table></div>
+<h2 id="movimento-e-alcance">Movimento e alcance</h2>
+<ul><li>Movimento em <strong>8 direções</strong>: custo 1 na ortogonal e √2 na diagonal, sem cortar quina.</li><li><strong>Alcance e área</strong> contam pela distância de Chebyshev: uma diagonal vale 1.</li><li><strong>Escadas</strong> são ligações entre dois níveis: custam 1 pela escada + 1 pela célula de chegada.</li><li>Cada nível de desnível entre atacante e alvo reduz o alcance em 1 (corpo a corpo de alcance 1 só no mesmo nível).</li></ul>
+<h2 id="acerto-dano-e-altura">Acerto, dano e altura</h2>
+<ul><li>Com visão direta e sem barreira, o acerto base é <strong>100%</strong> dentro do alcance. Cada ataque define o próprio perfil (não há queda global por distância).</li><li>A defesa subtrai do dano; todo acerto causa pelo menos 1.</li><li>Estar em cima de um alvo dá <strong>+1 de dano por nível</strong>.</li></ul>
+<h2 id="cobertura">Cobertura</h2>
+<div class="table-wrap"><table><thead><tr><th>Objeto</th><th>Proteção inicial</th><th>Como cai</th></tr></thead><tbody><tr><td>Paredes e árvores</td><td>100%</td><td>100 → 75 → 50 → 25 → 0% conforme levam dano</td></tr><tr><td>Caixas, baús e barris</td><td>50%</td><td>50 → 25 → 0%</td></tr><tr><td>Arbustos, capim, flores</td><td>0%</td><td>Bloqueiam o movimento, mas nunca os ataques</td></tr><tr><td>Rochas, pilares, arcos, pedras de runa</td><td>100%</td><td><strong>Indestrutíveis</strong></td></tr></tbody></table></div>
+<ul><li>A cobertura só protege <strong>o defensor</strong>, pelos 4 lados ortogonais.</li><li>Um tiro reto contra cobertura de 100% é <strong>100% bloqueado</strong>. Atrás de uma parede, com a diagonal visível, o defensor fica <strong>50% exposto</strong>.</li><li>Quem está ao lado de uma cobertura <strong>ataca na diagonal sem sair do lugar</strong> (não existe <em>Side Step</em>).</li><li><strong>Explosivos</strong> (barris de pólvora, folhas secas) causam dano em área a todos, inclusive ao atacante.</li></ul>
+<h2 id="cair-e-reviver">Cair e reviver</h2>
+<p>Herói com 0 HP fica <strong>caído</strong> no mapa. Só <strong>itens</strong> revivem personagens (nenhum herói tem reviver como poder); quem volta recebe metade da vida e fica sem ações naquele turno. A batalha é perdida quando todos os heróis estão caídos.</p>
+<h2 id="inimigos">Inimigos</h2>
+<p>Veja <a href="personagens-inimigos.html">Inimigos</a> e os kits em <a href="personagens-herois.html">Os dez heróis</a>.</p>
+<blockquote><p>Todos os números de dano são <strong>valores iniciais</strong>; a passada de balanceamento ainda está pendente.</p></blockquote></article><div class="pn"><a href="gameplay-como-se-joga.html"><small>← Anterior</small><span>Como se joga</span></a><a class="next" href="gameplay-itens-e-baus.html"><small>Próximo →</small><span>Itens, baús e inventário</span></a></div></main><aside class="toc" aria-label="Nesta página"><h4>Nesta página</h4><ul><li class="l2"><a href="#o-turno">O turno</a></li><li class="l2"><a href="#movimento-e-alcance">Movimento e alcance</a></li><li class="l2"><a href="#acerto-dano-e-altura">Acerto, dano e altura</a></li><li class="l2"><a href="#cobertura">Cobertura</a></li><li class="l2"><a href="#cair-e-reviver">Cair e reviver</a></li><li class="l2"><a href="#inimigos">Inimigos</a></li></ul></aside></div>
+<footer class="foot"><span>Os Nove Reinos: Cinzas de Eryndor · documentação gerada em 20/12/2026</span></footer>
+<script src="../search-index.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

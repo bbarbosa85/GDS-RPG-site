@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Começando — Cinzas de Eryndor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=Forum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◈</span><span><b>Cinzas de Eryndor</b><small>Documentação do jogo</small></span></a>
+  <nav aria-label="Seções"><a href="../historia.html">História</a><a href="../personagens.html">Personagens</a><a href="../gameplay.html">Gameplay</a><a href="../geografia.html">Geografia e mapas</a><a href="../arte.html">Arte e áudio</a><a href="../producao.html" aria-current="page">Produção</a></nav>
+  <div class="search"><label class="sr" for="q">Buscar</label><input id="q" type="search" placeholder="Buscar na documentação…" autocomplete="off"><div id="results" hidden></div></div>
+</header>
+<div class="layout"><nav class="side" aria-label="Produção"><a class="side-title" href="../producao.html">Produção</a><h4>Para começar</h4><ul><li><a href="../doc/producao-comecando.html" aria-current="page">Começando</a></li><li><a href="../doc/producao-como-contribuir.html">Como contribuir</a></li><li><a href="../doc/producao-discussoes.html">Discussões do GitHub</a></li></ul><h4>Ferramentas</h4><ul><li><a href="../doc/producao-ferramentas.html">Ferramentas</a></li><li><a href="../doc/producao-editor-de-mapas.html">Editor de mapas</a></li></ul></nav><main id="conteudo" class="doc"><div class="doc-head"><p class="crumb"><a href="../index.html">Início</a> › <a href="../producao.html">Produção</a> › Começando</p><h1>Começando</h1><p class="src">Documento completo: <code>Docs/04-dev-tools/README.md</code></p></div><article class="prose"><blockquote><p>Esta página descreve o que existe hoje no repositório. Os pontos marcados como <strong>(a confirmar)</strong> ainda dependem de o Bruno definir as versões oficiais do ambiente.</p></blockquote>
+<h2 id="o-que-é-o-projeto">O que é o projeto</h2>
+<p>Um RPG tático isométrico em 2D feito no <strong>Defold</strong>. O jogo ativo está em <code>defold/GDS RPG  HTML/</code> (a pasta <code>defold/GDS RPG 3Q/</code> é uma versão antiga em visão de cima, <strong>abandonada</strong>). A documentação está em <code>Docs/</code> e as ferramentas de apoio em <code>tools/</code> e em <code>defold/GDS RPG  HTML/tools/</code>.</p>
+<h2 id="o-que-instalar">O que instalar</h2>
+<div class="table-wrap"><table><thead><tr><th>Para quê</th><th>O que precisa</th><th>Observação</th></tr></thead><tbody><tr><td><strong>Rodar e editar o jogo</strong></td><td><a href="https://defold.com">Defold</a> <strong>1.14 ou mais novo</strong></td><td>O projeto baixa a extensão do Poki SDK na primeira abertura (precisa de internet).</td></tr><tr><td><strong>Ferramentas de sprites, HUD e atlas</strong></td><td>Python 3 com <code>pillow</code>, <code>numpy</code> e <code>scipy</code></td><td><code>pip install pillow numpy scipy</code></td></tr><tr><td><strong>Block maker</strong></td><td>Python 3 e um navegador</td><td>Só biblioteca padrão do Python.</td></tr><tr><td><strong>Efeitos sonoros</strong></td><td>Python 3 com <code>numpy</code> e <code>soundfile</code></td><td>Roda com <code>uv run --with numpy --with soundfile python3 tools/build_sfx.py</code></td></tr><tr><td><strong>Modelos 3D (Lucien, Scrap Warden)</strong></td><td>Blender</td><td>Versão a confirmar. Só é preciso para regerar os sprites dos personagens.</td></tr><tr><td><strong>Geração de imagem e de música por IA</strong></td><td>Chave da OpenRouter (<code>OPENROUTER_API_KEY</code>)</td><td>Cada geração <strong>custa dinheiro</strong>. Combine com o Bruno antes e confirme qual modelo usar.</td></tr></tbody></table></div>
+<p>Versões exatas de Python, Blender e outras dependências: <strong>(a confirmar)</strong>. Os scripts de miniaturas e capturas usados na documentação usam o <code>sips</code> do macOS.</p>
+<h2 id="abrir-e-rodar-o-jogo">Abrir e rodar o jogo</h2>
+<ol><li>Abra o Defold e escolha <strong>File ▸ Open Project</strong>, apontando para <code>defold/GDS RPG  HTML/game.project</code>.</li><li>Rode com <strong>Project ▸ Build</strong> (<code>Cmd+B</code> / <code>Ctrl+B</code>). O jogo abre na fase inicial da campanha.</li><li>Para gerar uma versão web, use <strong>Project ▸ Bundle ▸ HTML5</strong>.</li></ol>
+<h2 id="controles-no-protótipo">Controles no protótipo</h2>
+<div class="table-wrap"><table><thead><tr><th>Tecla / ação</th><th>O que faz</th></tr></thead><tbody><tr><td>Clique</td><td>Seleciona, move, ataca (conforme o modo)</td></tr><tr><td>Clique direito ou <code>Esc</code></td><td>Cancela e volta à ação padrão</td></tr><tr><td><code>Espaço</code></td><td>Encerra o turno dos aliados</td></tr><tr><td>Roda do mouse</td><td>Zoom</td></tr><tr><td>Botão do meio, <code>WASD</code> ou setas</td><td>Move o mapa</td></tr><tr><td><code>C</code> / <code>M</code></td><td>Centraliza no herói / mostra o mapa inteiro</td></tr><tr><td><code>Shift</code></td><td>Mostra através dos objetos</td></tr><tr><td><code>E</code> ou <code>Tab</code></td><td>Abre e fecha o <strong>editor de mapas</strong> (ferramenta de desenvolvimento)</td></tr></tbody></table></div>
+<h2 id="estrutura-de-pastas">Estrutura de pastas</h2>
+<div class="table-wrap"><table><thead><tr><th>Pasta</th><th>Conteúdo</th></tr></thead><tbody><tr><td><code>defold/GDS RPG  HTML/game/</code></td><td>Lógica do jogo em Lua (<code>battle/</code>, <code>grid.lua</code>, <code>combat.lua</code>, <code>data/</code>...)</td></tr><tr><td><code>defold/GDS RPG  HTML/gui/</code></td><td>HUD e telas</td></tr><tr><td><code>defold/GDS RPG  HTML/tools/</code></td><td>Scripts que geram sprites, atlas, HUD e sons</td></tr><tr><td><code>Docs/</code></td><td>Documentação (em português) e assets de referência em <code>Docs/00-assets/</code></td></tr><tr><td><code>Backups/</code></td><td>Cópias de segurança antes de mudanças grandes</td></tr></tbody></table></div>
+<p>Próximos passos: <a href="producao-ferramentas.html">Ferramentas</a> e <a href="producao-como-contribuir.html">Como contribuir</a>.</p></article><div class="pn"><span></span><a class="next" href="producao-como-contribuir.html"><small>Próximo →</small><span>Como contribuir</span></a></div></main><aside class="toc" aria-label="Nesta página"><h4>Nesta página</h4><ul><li class="l2"><a href="#o-que-é-o-projeto">O que é o projeto</a></li><li class="l2"><a href="#o-que-instalar">O que instalar</a></li><li class="l2"><a href="#abrir-e-rodar-o-jogo">Abrir e rodar o jogo</a></li><li class="l2"><a href="#controles-no-protótipo">Controles no protótipo</a></li><li class="l2"><a href="#estrutura-de-pastas">Estrutura de pastas</a></li></ul></aside></div>
+<footer class="foot"><span>Os Nove Reinos: Cinzas de Eryndor · documentação gerada em 20/12/2026</span></footer>
+<script src="../search-index.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>
