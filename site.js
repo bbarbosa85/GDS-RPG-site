@@ -112,6 +112,20 @@
     renderLightbox();
   }
   function lightboxFromImg(img) {
+    var sheetCard = img.closest(".charsheet .card");
+    if (sheetCard) {
+      var links = Array.prototype.slice.call(sheetCard.querySelectorAll(".thumbs a"));
+      if (links.length) {
+        var h2 = sheetCard.querySelector("h2"), prefix = h2 ? h2.textContent.trim() + " — " : "";
+        var items = links.map(function (a) {
+          var t = a.querySelector("img");
+          var title = a.getAttribute("title") || (a.querySelector("span") ? a.querySelector("span").textContent.trim() : "");
+          return { large: a.href, thumb: t ? (t.currentSrc || t.src) : a.href, cap: prefix + title, alt: t ? (t.alt || title) : title };
+        });
+        var cur = img.closest("a"), idx = links.indexOf(cur);
+        return { items: items, index: idx < 0 ? 0 : idx };
+      }
+    }
     var gallery = img.closest(".gallery");
     if (gallery) {
       var figs = Array.prototype.slice.call(gallery.querySelectorAll("figure")).filter(function (f) { return !f.hidden; });
