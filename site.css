@@ -93,7 +93,7 @@ details.arch > summary { cursor: pointer; font: 500 15px var(--font-ui); color: 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 16px; }
 .filters button { font: 500 14px var(--font-ui); padding: 6px 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 .filters button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.gallery { columns: 4 230px; column-gap: 12px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; align-items: start; }
 .shot { break-inside: avoid; margin: 0 0 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .shot button { display: block; width: 100%; border: 0; padding: 0; background: var(--surface-2); cursor: zoom-in; }
 .shot img { width: 100%; height: auto; }
@@ -195,11 +195,14 @@ h2.grp { font: 400 28px var(--font-display); margin: 30px 0 4px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 16px; padding: 0; }
 .chips button { font: 500 14px var(--font-ui); padding: 6px 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 .chips button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.gallery figure { break-inside: avoid; margin: 0 0 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .gallery figure[hidden] { display: none; }
-.gallery figure a { display: block; background: var(--surface-2); }
-.gallery figure img { width: 100%; height: auto; }
+.gallery figure a { display: block; background: var(--surface-2); cursor: zoom-in; }
+.gallery figure img { width: 100%; height: auto; display: block; }
+.doc .prose .gallery img { margin: 0; border: 0; border-radius: 0; }
 .gallery figcaption { padding: 7px 10px 9px; font: 400 13.5px/1.35 var(--font-ui); color: var(--muted); }
+.prose img, .sec-hero img { cursor: zoom-in; }
+body.lb-open { overflow: hidden; }
 .foot { max-width: 1180px; margin: 0 auto; padding: 10px 20px 50px; }
 @media (max-width: 1100px) { .layout { grid-template-columns: 230px minmax(0, 1fr); } .toc { display: none; } }
 @media (max-width: 800px) {

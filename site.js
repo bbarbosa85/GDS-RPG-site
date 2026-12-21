@@ -41,4 +41,45 @@
     var f = b.getAttribute("data-f");
     document.querySelectorAll(".gallery figure").forEach(function (fig) { fig.hidden = !!f && fig.getAttribute("data-g") !== f; });
   });
+
+  // Lightbox: click any content image to view it in a modal in the same page.
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap"), lbClose = document.getElementById("lb-close");
+  function isImageUrl(u) { return /\.(jpe?g|png|webp|gif|svg)(\?|#|$)/i.test(u); }
+  function openLightbox(src, cap, alt) {
+    if (!lb || !lbImg) return;
+    lbImg.src = src;
+    lbImg.alt = alt || cap || "";
+    lbCap.textContent = cap || "";
+    lb.hidden = false;
+    document.body.classList.add("lb-open");
+    if (lbClose) lbClose.focus();
+  }
+  function closeLightbox() {
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    lbImg.removeAttribute("src");
+    document.body.classList.remove("lb-open");
+  }
+  if (lb && lbImg) {
+    document.addEventListener("click", function (ev) {
+      if (ev.target.closest("#lb-close")) { closeLightbox(); return; }
+      if (ev.target === lb) { closeLightbox(); return; }
+      if (!lb.hidden) return;
+      var img = ev.target.closest("img");
+      if (!img) return;
+      var a = img.closest("a");
+      if (a) {
+        var href = a.getAttribute("href") || "";
+        if (!isImageUrl(href)) return; // regular links (cards, etc.) keep navigating
+        ev.preventDefault();
+        var fig = a.closest("figure"), fc = fig && fig.querySelector("figcaption");
+        openLightbox(a.href, fc ? fc.textContent : (img.alt || ""), img.alt);
+        return;
+      }
+      if (img.closest("header.top, footer.foot, nav")) return;
+      var fig2 = img.closest("figure"), fc2 = fig2 && fig2.querySelector("figcaption");
+      openLightbox(img.currentSrc || img.src, fc2 ? fc2.textContent : (img.alt || ""), img.alt);
+    });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeLightbox(); });
+  }
 })();
