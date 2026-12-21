@@ -25,8 +25,11 @@
 <footer class="foot"><span>Os Nove Reinos: Cinzas de Eryndor · documentação gerada em 20/12/2026</span></footer>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
   <button type="button" id="lb-close" aria-label="Fechar">×</button>
-  <img id="lb-img" alt="">
-  <p id="lb-cap"></p>
+  <button type="button" id="lb-prev" class="lb-nav lb-prev" aria-label="Imagem anterior">‹</button>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <button type="button" id="lb-next" class="lb-nav lb-next" aria-label="Próxima imagem">›</button>
+  <p><span class="lb-count" id="lb-count"></span><span id="lb-cap"></span></p>
+  <div class="lb-strip" id="lb-strip" aria-label="Miniaturas da galeria" hidden></div>
 </div>
 <script src="../search-index.js"></script>
 <script src="../site.js"></script>
